@@ -2,17 +2,29 @@
 
 ## Discovery Order
 
-1. Use a path explicitly provided by the user.
+1. Use a user-provided ESP-IDF source tree path (`IDF_PATH`) when the user explicitly provides one.
 2. Use `IDF_PATH` if it is already set and valid.
-3. Search common installation roots for the current OS.
+3. Search official `IDF_PATH` candidates for the current OS.
 4. Validate each candidate by checking its export script, `tools/idf.py`, and `idf.py --version`.
 5. If no valid installation is found, stop and ask the user for the path.
 
-## Common Installation Roots
+## Official IDF_PATH Discovery Candidates
 
-- macOS: `~/.espressif`, `~/esp`, `~/Espressif`
-- Linux: `~/.espressif`, `~/esp`, `~/Espressif`
-- Windows: `%USERPROFILE%\.espressif`, `%USERPROFILE%\Espressif`, `%LOCALAPPDATA%\Espressif`
+`EIM` refers to Espressif's ESP-IDF Manager layout. `v*` means the versioned installation directory name, such as `v5.4.1`.
+
+- EIM:
+  - macOS and Linux: `~/.espressif/v*/esp-idf`
+  - Windows: `%USERPROFILE%\.espressif\v*\esp-idf`; some EIM setups use `C:\esp` as the installation root, so validate the actual ESP-IDF source tree under `C:\esp` before using it as `IDF_PATH`
+- Legacy:
+  - macOS and Linux: `~/esp/esp-idf`
+  - Windows: `%USERPROFILE%\esp\esp-idf`
+
+## Official IDF_TOOLS_PATH Defaults
+
+- macOS and Linux: `~/.espressif`
+- Windows: `%USERPROFILE%\.espressif`
+
+`IDF_TOOLS_PATH` may be overridden by the environment variable of the same name. That override does not change the official `IDF_PATH` candidates documented here. Do not treat the tools directory or the `IDF_TOOLS_PATH` value as an `IDF_PATH` candidate.
 
 ## Project Markers
 
