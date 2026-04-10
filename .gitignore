@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+/.vscode/
+/hello_world/
+/tests/
+/skills/*/REFERENCE.zh-CN.md
+/docs/
